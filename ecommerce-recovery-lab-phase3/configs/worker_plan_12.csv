@@ -1,0 +1,13 @@
+﻿worker_id,fixture_name,phase,failpoint,quantity,payment_method,request_id
+W001,phase3_0001,full,T1_AFTER_ORDER_INSERT,1,credit_card,
+W002,phase3_0002,full,T1_AFTER_ORDER_ITEMS_INSERT,2,credit_card,
+W003,phase3_0003,full,T1_AFTER_INVENTORY_RESERVE,3,credit_card,
+W004,phase3_0004,full,T1_AFTER_COUPON_RESERVE,1,credit_card,
+W005,phase3_0005,full,T1_BEFORE_COMMIT,2,credit_card,
+W006,phase3_0006,full,T1_AFTER_COMMIT,3,credit_card,
+W007,phase3_0007,full,T2_AFTER_PAYMENT_INSERT,1,credit_card,
+W008,phase3_0008,full,T2_AFTER_INVENTORY_FINALIZE,2,credit_card,
+W009,phase3_0009,full,T2_AFTER_COUPON_REDEEM,3,credit_card,
+W010,phase3_0010,full,T2_AFTER_ORDER_PAID,1,credit_card,
+W011,phase3_0011,full,T2_BEFORE_COMMIT,2,credit_card,
+W012,phase3_0012,full,T2_AFTER_COMMIT,3,credit_card,
