@@ -50,13 +50,13 @@ def expand(cfg: dict) -> list[RunSpec]:
     specs: list[RunSpec] = []
     for b in cfg["blocks"]:
         unknown = set(b) - {"name", "workload", "repeats", "crash", "warmup_s", "max_load_s",
-                            "hot_set", "coupon_pool", "overrides", *_LIST_KEYS}
+                            "hot_set", "coupon_pool", "overrides", "crash_kind", *_LIST_KEYS}
         if unknown:
             raise ValueError(f"block {b.get('name')}: unknown keys {sorted(unknown)}")
         wl = b["workload"]
         reps = int(b.get("repeats", default_repeats))
         common = {k: b[k] for k in ("warmup_s", "max_load_s", "hot_set", "coupon_pool",
-                                    "overrides") if k in b}
+                                    "overrides", "crash_kind") if k in b}
         for eng in _as_list(b["engines"]):
             for prof in _as_list(b.get("profiles", ["durable"])):
                 variants: list[dict] = []
@@ -148,7 +148,7 @@ def run_matrix(cfg_path: Path, dry_run: bool = False, only: str | None = None,
     todo = [s for s in specs if _status(paths.RunPaths(matrix_id, s.run_id)) != "valid"]
     if limit:
         todo = todo[:limit]
-    est = sum(EST_S[s.workload] for s in todo)
+    est = sum(EST_S[s.workload] + (300 if s.crash_kind == "os" else 0) for s in todo)
     print(f"matrix {matrix_id}: {len(specs)} runs, {len(specs) - len(todo) if not limit else '?'} "
           f"done, {len(todo)} to run, estimate ~{est / 3600:.1f} h", flush=True)
     if dry_run:

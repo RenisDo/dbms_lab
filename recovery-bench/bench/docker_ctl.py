@@ -51,6 +51,41 @@ class DockerCtl:
         self.run(["docker", "kill", "-s", "KILL", e.container], timeout=60)
         return t_req, time.perf_counter_ns()
 
+    def os_crash(self) -> tuple[int, int]:
+        """Stop the whole WSL2 VM (Docker Desktop's Linux kernel) with `wsl --shutdown`.
+
+        Measured on Docker Desktop 4.89: the guest kernel shuts down in an orderly way (~3 s)
+        and flushes its page cache, so unsynced file writes SURVIVE - this is a "VM stop" tier,
+        not a power loss. Returns (t_req_ns, t_done_ns)."""
+        t_req = time.perf_counter_ns()
+        self.run(["wsl", "--shutdown"], timeout=180)
+        return t_req, time.perf_counter_ns()
+
+    def docker_alive(self, timeout: float = 5) -> bool:
+        try:
+            return self.run(["docker", "info", "--format", "{{.ServerVersion}}"], check=False,
+                            timeout=timeout).returncode == 0
+        except subprocess.TimeoutExpired:
+            return False
+
+    def wait_docker(self, timeout: float = 900, nudge_after: float = 20) -> float:
+        """Wait until the Docker engine answers again; issue `docker desktop start` once if it
+        has not come back after nudge_after s. Returns seconds waited."""
+        t0 = time.perf_counter()
+        nudged = False
+        while time.perf_counter() - t0 < timeout:
+            if self.docker_alive():
+                return time.perf_counter() - t0
+            if not nudged and time.perf_counter() - t0 > nudge_after:
+                nudged = True
+                try:
+                    self.run(["docker", "desktop", "start"], check=False, timeout=600)
+                except subprocess.TimeoutExpired:
+                    pass
+                continue
+            time.sleep(1)
+        raise DockerError(f"Docker engine not back after {timeout:.0f} s")
+
     def start(self, engine: str) -> int:
         self.run(["docker", "start", config.engine(engine).container], timeout=120)
         return time.perf_counter_ns()

@@ -17,7 +17,7 @@ import time
 from dataclasses import asdict, dataclass, field
 from datetime import datetime, timezone
 
-from . import config, db, logparse, paths, probe, snapshot, verify
+from . import config, db, logparse, paths, probe, snapshot, stats, verify
 from .docker_ctl import DockerCtl
 from .ledger import LedgerWriter, anchor, read_ledger
 from .workers import WorkerPool
@@ -27,6 +27,7 @@ WARMUP_THREADS = 4
 WARMUP_RATE_PER_THREAD = 20.0   # tx/s per warmup thread
 WARMUP_PROC_OFFSET = 90         # keeps payments.transaction_reference unique vs main procs
 WORKLOADS = ("w1", "w2", "w3")
+CRASH_KINDS = ("process", "os")
 
 
 @dataclass
@@ -50,8 +51,12 @@ class RunSpec:
     # W3
     log_target_gb: float = 2.0
     max_load_s: float = 900.0
+    # crash tier: "process" = docker kill -s KILL; "os" = wsl --shutdown (whole Docker VM)
+    crash_kind: str = "process"
 
     def __post_init__(self):
+        if self.crash_kind not in CRASH_KINDS:
+            raise ValueError(f"unknown crash_kind {self.crash_kind!r}")
         if self.workload not in WORKLOADS:
             raise ValueError(f"unknown workload {self.workload!r}")
         self.engine = config.engine(self.engine).name
@@ -60,6 +65,9 @@ class RunSpec:
 
     @property
     def axis(self) -> str:
+        return self._axis() + ("-os" if self.crash_kind == "os" else "")
+
+    def _axis(self) -> str:
         if self.workload == "w2":
             return f"n{self.rows_per_tx}-m{self.m_workers}" + ("-half" if self.commit_half else "")
         if self.workload == "w3":
@@ -159,7 +167,7 @@ def _load_w1(spec, rp, seed, ctl, crash_delay):
         while pool.acked() < goal:
             time.sleep(0.005)
     acked = pool.acked()
-    t_req, t_done = ctl.kill(spec.engine)
+    t_req, t_done = _crash(spec, ctl)
     pool.stop()
     _log(spec.run_id, f"KILLED (acked counter={acked})")
     extra = {"t_load_start_ns": t_load, "t_kill_req_ns": t_req, "t_kill_done_ns": t_done,
@@ -185,7 +193,7 @@ def _load_w2(spec, rp, seed, ctl, crash_delay):
         time.sleep(0.01)
     t_barrier = time.perf_counter_ns()
     n_done = sum(w.done.is_set() for w in workers)
-    t_req, t_done = ctl.kill(spec.engine)
+    t_req, t_done = _crash(spec, ctl)
     _log(spec.run_id, f"KILLED at barrier ({n_done}/{len(workers)} workers done, "
                       f"{(t_barrier - t_load) / 1e9:.1f} s of updates)")
 
@@ -235,7 +243,7 @@ def _load_w3(spec, rp, seed, ctl, crash_delay):
                                   f"/ {target / 1024 ** 2:,.0f} MB, acked={pool.acked()}")
             time.sleep(0.25)
         final = w3_redo.redo_since_checkpoint(mon, spec.engine)
-        t_req, t_done = ctl.kill(spec.engine)
+        t_req, t_done = _crash(spec, ctl)
     finally:
         try:
             mon.close()
@@ -264,6 +272,10 @@ def _load_w3(spec, rp, seed, ctl, crash_delay):
              "redo_rate_bytes_per_s": rate,
              "redo_samples": samples[:: max(1, len(samples) // 200)]}
     return extra, after
+
+
+def _crash(spec: RunSpec, ctl: DockerCtl) -> tuple[int, int]:
+    return ctl.os_crash() if spec.crash_kind == "os" else ctl.kill(spec.engine)
 
 
 LOADERS = {"w1": _load_w1, "w2": _load_w2, "w3": _load_w3}
@@ -306,8 +318,17 @@ def execute_run(spec: RunSpec, ctl: DockerCtl | None = None) -> paths.RunPaths:
         "created_utc": datetime.now(timezone.utc).isoformat(),
     }
     _write_json(rp.meta, meta)
+    sampler = stats.Sampler(eng.container, rp.stats).start()
+    try:
+        return _execute_after_meta(spec, rp, ctl, eng, seed, crash_delay, sampler)
+    finally:
+        sampler.stop()
 
+
+def _execute_after_meta(spec, rp, ctl, eng, seed, crash_delay, sampler) -> paths.RunPaths:
+    run_id = spec.run_id
     # 3) warmup
+    sampler.set_phase("warmup")
     if spec.workload in ("w2", "w3"):
         _log(run_id, f"prewarm bench_stock: {w2_bulk.prewarm(eng.name):.1f} s")
     if spec.workload in ("w1", "w3") and spec.warmup_s > 0:
@@ -315,10 +336,16 @@ def execute_run(spec: RunSpec, ctl: DockerCtl | None = None) -> paths.RunPaths:
         _warmup_w1(spec, rp, seed)
 
     # 4-5) load + crash
+    sampler.set_phase("load")
     extra, after_restart = LOADERS[spec.workload](spec, rp, seed, ctl, crash_delay)
     t_kill_done = extra["t_kill_done_ns"]
+    sampler.set_phase("recovery")
 
     # 6) restart + readiness (clients never reconnect)
+    if spec.crash_kind == "os":
+        back_s = ctl.wait_docker()
+        extra["docker_back_s"] = back_s
+        _log(run_id, f"Docker engine back after {back_s:.1f} s")
     t_start = ctl.start(eng.name)
     pr = probe.wait_ready(eng.name, timeout=1800)
     _log(run_id, f"ready={pr.ok} after {(pr.t_ready_ns - t_start) / 1e6 if pr.ok else -1:.0f} ms "
@@ -332,13 +359,19 @@ def execute_run(spec: RunSpec, ctl: DockerCtl | None = None) -> paths.RunPaths:
         _log(run_id, f"rows usable={rows_usable.ok} after "
                      f"{(rows_usable.t_usable_ns - t_start) / 1e6 if rows_usable.ok else -1:.0f} ms")
     joined = after_restart()
+    sampler.set_phase("verify")
 
     # 7) recovery log
     log_text = ctl.logs_since_start(eng.name)
     rp.db_log.write_text(log_text, encoding="utf-8")
     parsed = logparse.parse(eng.name, log_text)
 
-    # 8) timeline
+    # 8) timeline (resource peaks over the load phase; stats.csv keeps the full series)
+    client = sampler.stop()
+    if client["warn_cpu_saturated"]:
+        _log(run_id, f"WARNING client CPU peaked at {client['cpu_host_share_peak_load']}% of the "
+                     f"host during load - the client may be the bottleneck")
+    resources = stats.peaks(rp.stats, "load")
     ledger = read_ledger(rp.ledger_dir)
     t_load = extra["t_load_start_ns"]
     load_s = (extra["t_kill_req_ns"] - t_load) / 1e9
@@ -363,6 +396,9 @@ def execute_run(spec: RunSpec, ctl: DockerCtl | None = None) -> paths.RunPaths:
         "latency_ms": {"p50": _pct(lat_ms, 50), "p95": _pct(lat_ms, 95), "p99": _pct(lat_ms, 99),
                        "mean": statistics.fmean(lat_ms) if lat_ms else None},
         "log": parsed,
+        "client": client,
+        "resources_load": resources,
+        "resources_recovery": stats.peaks(rp.stats, "recovery"),
         **joined,
     }
     if "redo_samples" in extra:
@@ -421,6 +457,8 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--m-workers", type=int, default=16, help="W2")
     ap.add_argument("--commit-half", action="store_true", help="W2: first M/2 workers commit")
     ap.add_argument("--log-target-gb", type=float, default=2.0, help="W3")
+    ap.add_argument("--crash-kind", default="process", choices=list(CRASH_KINDS),
+                    help="process = docker kill; os = wsl --shutdown (Windows host only)")
     ap.add_argument("--max-load-s", type=float, default=900.0, help="W2/W3 load time limit")
     a = ap.parse_args(argv)
     crash = ({"mode": "volume", "target_acked": a.volume} if a.volume else
@@ -430,7 +468,8 @@ def main(argv: list[str] | None = None) -> int:
                    warmup_s=a.warmup, crash=crash, hot_set=a.hot_set,
                    coupon_pool=a.coupon_pool, rows_per_tx=a.rows_per_tx,
                    m_workers=a.m_workers, commit_half=a.commit_half,
-                   log_target_gb=a.log_target_gb, max_load_s=a.max_load_s)
+                   log_target_gb=a.log_target_gb, max_load_s=a.max_load_s,
+                   crash_kind=a.crash_kind)
     rp = execute_run(spec)
     return 0 if json.loads(rp.verify.read_text(encoding="utf-8")).get("valid") else 3
 

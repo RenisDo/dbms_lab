@@ -1,0 +1,16 @@
+# VM-stop tier (Task 17): `wsl --shutdown` instead of `docker kill`. Windows host only.
+# Each run waits ~5 min for Docker Desktop to come back (measured: 302 s), so 12 runs ~ 1.5 h.
+# Measured on Docker Desktop 4.89: the WSL VM shuts down in an orderly way and flushes its page
+# cache, so this tier does NOT expose fsync=off / innodb_flush_log_at_trx_commit=2 the way a power
+# loss would; it only loses what is in the DB server's own memory (like a process kill).
+# Run it separately from the full matrix: python -m bench.matrix configs\matrix_os.yaml
+matrix_id: os_2026_12
+repeats: 2
+blocks:
+  - name: w1_os
+    workload: w1
+    engines: [postgres, mysql]
+    profiles: [durable, relaxed, unsafe]
+    concurrency: [100]
+    crash: {mode: random, t_min_s: 10, t_max_s: 40}
+    crash_kind: os
