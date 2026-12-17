@@ -1,0 +1,33 @@
+# Smoke matrix (day 2): one small run per block, both engines. ~16 runs, ~25 min.
+matrix_id: smoke
+repeats: 1
+blocks:
+  - name: w1_random
+    workload: w1
+    engines: [postgres, mysql]
+    profiles: [durable, relaxed, unsafe]
+    concurrency: [100]
+    crash: {mode: random, t_min_s: 10, t_max_s: 40}
+  - name: w1_volume
+    workload: w1
+    engines: [postgres, mysql]
+    profiles: [durable]
+    concurrency: 100
+    volume: [10000]
+  - name: w2_bulk
+    workload: w2
+    engines: [postgres, mysql]
+    profiles: [durable]
+    rows_per_tx: [5000]
+    m_workers: 16
+    commit_half: [false, true]
+  - name: w3_redo
+    workload: w3
+    engines: [postgres, mysql]
+    profiles: [durable]
+    log_target_gb: [0.5]
+  - name: w3_fpw
+    workload: w3
+    engines: [postgres, mysql]
+    profiles: [nofpw]
+    log_target_gb: [0.5]

@@ -1,0 +1,43 @@
+# Full matrix (spec section 6): 226 runs, one night. Do not edit after starting:
+# resume relies on run_ids and on results/<matrix_id>/matrix.yaml being unchanged.
+matrix_id: full_2026_12
+repeats: 5
+blocks:
+  - name: w1_random
+    workload: w1
+    engines: [postgres, mysql]
+    profiles: [durable, relaxed, unsafe]
+    concurrency: [50, 100, 500, 1000]
+    crash: {mode: random, t_min_s: 10, t_max_s: 40}
+  - name: w1_volume
+    workload: w1
+    engines: [postgres, mysql]
+    profiles: [durable]
+    concurrency: 100
+    volume: [1000, 10000, 100000]
+    repeats: 3
+  - name: w2_bulk
+    workload: w2
+    engines: [postgres, mysql]
+    profiles: [durable]
+    rows_per_tx: [1000, 5000, 20000, 50000]
+    m_workers: 16
+  - name: w2_m
+    workload: w2
+    engines: [postgres, mysql]
+    profiles: [durable]
+    rows_per_tx: 20000
+    m_workers: [8, 32]
+    repeats: 3
+  - name: w3_redo
+    workload: w3
+    engines: [postgres, mysql]
+    profiles: [durable]
+    log_target_gb: [0.5, 2, 6]
+    repeats: 3
+  - name: w3_fpw
+    workload: w3
+    engines: [postgres, mysql]
+    profiles: [nofpw]
+    log_target_gb: [0.5, 2, 6]
+    repeats: 3

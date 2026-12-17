@@ -1,0 +1,48 @@
+# Recovery benchmark containers. Run ONE engine at a time (the controller does this).
+# Server flags (durability profile) come from RB_PG_ARGS / RB_MY_ARGS, set by bench/docker_ctl.py.
+# Data lives in external named volumes (ext4 inside WSL2), never in a Windows bind mount.
+name: rb
+
+services:
+  pg:
+    image: postgres:18.7@sha256:768da55bc59463b98ff61568830df30af8bd092a37cd58b96de65ce3ceb8b2a1
+    container_name: rb_pg
+    command: ${RB_PG_ARGS:-postgres}
+    environment:
+      POSTGRES_PASSWORD: bench
+      POSTGRES_DB: ecommerce_lab
+    ports:
+      - "${RB_PG_PORT:-15432}:5432"
+    volumes:
+      - rb_pg_data:/var/lib/postgresql
+    cpus: 4
+    mem_limit: 8g
+    shm_size: 1g
+    stop_grace_period: 120s
+
+  mysql:
+    image: mysql:8.4.13@sha256:2eefa37102820b382a2655dd5f0d3c237dc9e7101881cf8606f0552b134676ac
+    container_name: rb_mysql
+    command: ${RB_MY_ARGS:-mysqld}
+    environment:
+      MYSQL_ROOT_PASSWORD: bench
+      MYSQL_DATABASE: ecommerce_lab
+      MYSQL_ROOT_HOST: "%"
+    ports:
+      - "${RB_MY_PORT:-13306}:3306"
+    volumes:
+      - rb_mysql_data:/var/lib/mysql
+    cpus: 4
+    mem_limit: 8g
+    stop_grace_period: 120s
+
+  # Helper image for snapshot/restore (tar between volumes); never started by compose.
+  tools:
+    image: alpine:3.20@sha256:d9e853e87e55526f6b2917df91a2115c36dd7c696a35be12163d44e6e2a4b6bc
+    profiles: ["tools"]
+
+volumes:
+  rb_pg_data:
+    external: true
+  rb_mysql_data:
+    external: true

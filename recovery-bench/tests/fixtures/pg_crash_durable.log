@@ -1,0 +1,23 @@
+2026-12-16T18:00:24.014920150Z 
+2026-12-16T18:00:24.014943451Z PostgreSQL Database directory appears to contain a database; Skipping initialization
+2026-12-16T18:00:24.014966352Z 
+2026-12-16T18:00:24.084865989Z 2026-12-16 18:00:24.084 UTC [1] LOG:  starting PostgreSQL 18.7 (Debian 18.7-1.pgdg13+5) on x86_64-pc-linux-gnu, compiled by gcc (Debian 14.2.0-19) 14.2.0, 64-bit
+2026-12-16T18:00:24.084882990Z 2026-12-16 18:00:24.084 UTC [1] LOG:  listening on IPv4 address "0.0.0.0", port 5432
+2026-12-16T18:00:24.084885390Z 2026-12-16 18:00:24.084 UTC [1] LOG:  listening on IPv6 address "::", port 5432
+2026-12-16T18:00:24.090190575Z 2026-12-16 18:00:24.089 UTC [1] LOG:  listening on Unix socket "/var/run/postgresql/.s.PGSQL.5432"
+2026-12-16T18:00:24.098928080Z 2026-12-16 18:00:24.098 UTC [32] LOG:  database system was interrupted; last known up at 2026-12-16 17:59:31 UTC
+2026-12-16T18:00:24.134860633Z 2026-12-16 18:00:24.134 UTC [33] FATAL:  the database system is starting up
+2026-12-16T18:00:24.190113560Z 2026-12-16 18:00:24.189 UTC [34] FATAL:  the database system is starting up
+2026-12-16T18:00:24.244685263Z 2026-12-16 18:00:24.244 UTC [35] FATAL:  the database system is starting up
+2026-12-16T18:00:24.314757906Z 2026-12-16 18:00:24.314 UTC [32] LOG:  database system was not properly shut down; automatic recovery in progress
+2026-12-16T18:00:24.317484301Z 2026-12-16 18:00:24.317 UTC [32] LOG:  redo starts at 0/17A28A90
+2026-12-16T18:00:24.353151845Z 2026-12-16 18:00:24.352 UTC [37] DETAIL:  Consistent recovery state has not been yet reached.
+2026-12-16T18:00:24.408554177Z 2026-12-16 18:00:24.408 UTC [38] DETAIL:  Consistent recovery state has not been yet reached.
+2026-12-16T18:00:24.462782668Z 2026-12-16 18:00:24.462 UTC [39] DETAIL:  Consistent recovery state has not been yet reached.
+2026-12-16T18:00:24.857012016Z 2026-12-16 18:00:24.856 UTC [32] LOG:  invalid record length at 0/265236B8: expected at least 24, got 0
+2026-12-16T18:00:24.857027817Z 2026-12-16 18:00:24.856 UTC [32] LOG:  redo done at 0/26523680 system usage: CPU: user: 0.45 s, system: 0.08 s, elapsed: 0.53 s
+2026-12-16T18:00:24.868581620Z 2026-12-16 18:00:24.868 UTC [30] LOG:  checkpoint starting: end-of-recovery immediate wait
+2026-12-16T18:00:25.115155218Z 2026-12-16 18:00:25.114 UTC [51] FATAL:  the database system is not yet accepting connections
+2026-12-16T18:00:25.115192720Z 2026-12-16 18:00:25.114 UTC [51] DETAIL:  Consistent recovery state has not been yet reached.
+2026-12-16T18:00:25.135681434Z 2026-12-16 18:00:25.135 UTC [30] LOG:  checkpoint complete: wrote 24002 buffers (4.6%), wrote 2 SLRU buffers; 0 WAL file(s) added, 0 removed, 15 recycled; write=0.091 s, sync=0.131 s, total=0.270 s; sync files=96, longest=0.014 s, average=0.002 s; distance=240619 kB, estimate=240619 kB; lsn=0/265236B8, redo lsn=0/265236B8
+2026-12-16T18:00:25.141794147Z 2026-12-16 18:00:25.141 UTC [1] LOG:  database system is ready to accept connections

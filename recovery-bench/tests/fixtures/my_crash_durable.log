@@ -1,0 +1,180 @@
+2026-12-16T19:13:06.602566923Z 2026-12-16 19:13:06+00:00 [Note] [Entrypoint]: Entrypoint script for MySQL Server 8.4.13.1-1.el9 started.
+2026-12-16T19:13:06.787484324Z 2026-12-16 19:13:06+00:00 [Note] [Entrypoint]: Switching to dedicated user 'mysql'
+2026-12-16T19:13:06.795126388Z 2026-12-16 19:13:06+00:00 [Note] [Entrypoint]: Entrypoint script for MySQL Server 8.4.13.1-1.el9 started.
+2026-12-16T19:13:06.976749759Z '/var/lib/mysql/mysql.sock' -> '/var/run/mysqld/mysqld.sock'
+2026-12-16T19:13:07.185816675Z 2026-12-16T19:13:07.185417Z 0 [Note] [MY-013667] [Server] Error-log destination "stderr" is not a file. Can not restore error log messages from previous run.
+2026-12-16T19:13:07.185866580Z 2026-12-16T19:13:06.987659Z 0 [System] [MY-015015] [Server] MySQL Server - start.
+2026-12-16T19:13:07.185868281Z 2026-12-16T19:13:07.183753Z 0 [Note] [MY-013932] [Server] BuildID[sha1]=18305b011c78f065d9fefe828230636637cd2ef8
+2026-12-16T19:13:07.185869581Z 2026-12-16T19:13:07.183757Z 0 [Note] [MY-010949] [Server] Basedir set to /usr/.
+2026-12-16T19:13:07.185870681Z 2026-12-16T19:13:07.183765Z 0 [System] [MY-010116] [Server] /usr/sbin/mysqld (mysqld 8.4.13) starting as process 1
+2026-12-16T19:13:07.185871781Z 2026-12-16T19:13:07.183769Z 0 [System] [MY-015150] [Server] Server version with update: '8.4.13.1'
+2026-12-16T19:13:07.188136607Z 2026-12-16T19:13:07.187936Z 0 [Note] [MY-012366] [InnoDB] Using Linux native AIO
+2026-12-16T19:13:07.188146508Z 2026-12-16T19:13:07.187995Z 0 [Note] [MY-015140] [InnoDB] Using innodb_flush_method=O_DIRECT
+2026-12-16T19:13:07.188434537Z 2026-12-16T19:13:07.188143Z 0 [Note] [MY-010747] [Server] Plugin 'FEDERATED' is disabled.
+2026-12-16T19:13:07.188439738Z 2026-12-16T19:13:07.188292Z 0 [Note] [MY-010747] [Server] Plugin 'ndbcluster' is disabled.
+2026-12-16T19:13:07.188441338Z 2026-12-16T19:13:07.188313Z 0 [Note] [MY-010747] [Server] Plugin 'ndbinfo' is disabled.
+2026-12-16T19:13:07.188442638Z 2026-12-16T19:13:07.188318Z 0 [Note] [MY-010747] [Server] Plugin 'ndb_transid_mysql_connection_map' is disabled.
+2026-12-16T19:13:07.188572351Z 2026-12-16T19:13:07.188386Z 0 [Note] [MY-010747] [Server] Plugin 'mysql_native_password' is disabled.
+2026-12-16T19:13:07.190098404Z 2026-12-16T19:13:07.189702Z 1 [System] [MY-013576] [InnoDB] InnoDB initialization has started.
+2026-12-16T19:13:07.190106004Z 2026-12-16T19:13:07.189755Z 1 [Note] [MY-013546] [InnoDB] Atomic write enabled
+2026-12-16T19:13:07.190107705Z 2026-12-16T19:13:07.189816Z 1 [Note] [MY-012932] [InnoDB] PUNCH HOLE support available
+2026-12-16T19:13:07.190109005Z 2026-12-16T19:13:07.189848Z 1 [Note] [MY-012944] [InnoDB] Uses event mutexes
+2026-12-16T19:13:07.190110405Z 2026-12-16T19:13:07.189851Z 1 [Note] [MY-012945] [InnoDB] GCC builtin __atomic_thread_fence() is used for memory barrier
+2026-12-16T19:13:07.190111705Z 2026-12-16T19:13:07.189855Z 1 [Note] [MY-012948] [InnoDB] Compressed tables use zlib 1.3.2
+2026-12-16T19:13:07.193280222Z 2026-12-16T19:13:07.192963Z 1 [Note] [MY-012951] [InnoDB] Using hardware accelerated crc32 and polynomial multiplication.
+2026-12-16T19:13:07.193757870Z 2026-12-16T19:13:07.193389Z 1 [Note] [MY-012203] [InnoDB] Directories to scan './'
+2026-12-16T19:13:07.193787673Z 2026-12-16T19:13:07.193452Z 1 [Note] [MY-012204] [InnoDB] Scanning './'
+2026-12-16T19:13:07.204648659Z 2026-12-16T19:13:07.204349Z 1 [Note] [MY-012208] [InnoDB] Completed space ID check of 41 files.
+2026-12-16T19:13:07.205483943Z 2026-12-16T19:13:07.205360Z 1 [Note] [MY-012955] [InnoDB] Initializing buffer pool, total size = 4.000000G, instances = 2, chunk size =128.000000M 
+2026-12-16T19:13:07.432192524Z 2026-12-16T19:13:07.431917Z 1 [Note] [MY-012957] [InnoDB] Completed initialization of buffer pool
+2026-12-16T19:13:07.443260032Z 2026-12-16T19:13:07.442985Z 0 [Note] [MY-011952] [InnoDB] If the mysqld execution user is authorized, page cleaner thread priority can be changed. See the man page of setpriority().
+2026-12-16T19:13:07.445167322Z 2026-12-16T19:13:07.444873Z 1 [Note] [MY-013532] [InnoDB] Using './#ib_16384_0.dblwr' for doublewrite
+2026-12-16T19:13:07.451238630Z 2026-12-16T19:13:07.450993Z 1 [Note] [MY-013532] [InnoDB] Using './#ib_16384_1.dblwr' for doublewrite
+2026-12-16T19:13:07.466111118Z 2026-12-16T19:13:07.465870Z 1 [Note] [MY-013566] [InnoDB] Double write buffer files: 2, --innodb-doublewrite-files=2, segments_per_file=2
+2026-12-16T19:13:07.466129920Z 2026-12-16T19:13:07.465949Z 1 [Note] [MY-013565] [InnoDB] Double write buffer pages per instance: 128
+2026-12-16T19:13:07.466131920Z 2026-12-16T19:13:07.465973Z 1 [Note] [MY-013532] [InnoDB] Using './#ib_16384_0.dblwr' for doublewrite
+2026-12-16T19:13:07.466133320Z 2026-12-16T19:13:07.465985Z 1 [Note] [MY-013532] [InnoDB] Using './#ib_16384_1.dblwr' for doublewrite
+2026-12-16T19:13:07.611051519Z 2026-12-16T19:13:07.610762Z 1 [Note] [MY-013883] [InnoDB] The latest found checkpoint is at lsn = 577312759 in redo log file ./#innodb_redo/#ib_redo17.
+2026-12-16T19:13:07.611069220Z 2026-12-16T19:13:07.610867Z 1 [Note] [MY-013086] [InnoDB] Starting to parse redo log at lsn = 577312303, whereas checkpoint_lsn = 577312759 and start_lsn = 577312256
+2026-12-16T19:13:07.611071421Z 2026-12-16T19:13:07.610875Z 1 [Note] [MY-012547] [InnoDB] Log scan progressed past the checkpoint LSN 577312303.
+2026-12-16T19:13:07.611072821Z 2026-12-16T19:13:07.610879Z 1 [Note] [MY-012551] [InnoDB] Database was not shutdown normally!
+2026-12-16T19:13:07.611074121Z 2026-12-16T19:13:07.610882Z 1 [Note] [MY-012552] [InnoDB] Starting crash recovery.
+2026-12-16T19:13:07.912932921Z 2026-12-16T19:13:07.912695Z 1 [Note] [MY-012550] [InnoDB] Doing recovery: scanned up to log sequence number 582555136
+2026-12-16T19:13:07.999712903Z 2026-12-16T19:13:07.999412Z 1 [Note] [MY-012550] [InnoDB] Doing recovery: scanned up to log sequence number 587798016
+2026-12-16T19:13:08.088195655Z 2026-12-16T19:13:08.087929Z 1 [Note] [MY-012550] [InnoDB] Doing recovery: scanned up to log sequence number 593040896
+2026-12-16T19:13:09.047727082Z 2026-12-16T19:13:09.047484Z 1 [Note] [MY-012550] [InnoDB] Doing recovery: scanned up to log sequence number 655395840
+2026-12-16T19:13:09.063080436Z 2026-12-16T19:13:09.062823Z 1 [Note] [MY-013083] [InnoDB] Log background threads are being started...
+2026-12-16T19:13:09.064481778Z 2026-12-16T19:13:09.064294Z 1 [Note] [MY-012532] [InnoDB] Applying a batch of 3111 redo log records ...
+2026-12-16T19:13:09.092250390Z 2026-12-16T19:13:09.091929Z 1 [Note] [MY-012533] [InnoDB] 10%
+2026-12-16T19:13:09.136213740Z 2026-12-16T19:13:09.136007Z 1 [Note] [MY-012533] [InnoDB] 20%
+2026-12-16T19:13:09.219294151Z 2026-12-16T19:13:09.218974Z 1 [Note] [MY-012533] [InnoDB] 30%
+2026-12-16T19:13:09.219870309Z 2026-12-16T19:13:09.219615Z 1 [Note] [MY-012533] [InnoDB] 40%
+2026-12-16T19:13:09.253752039Z 2026-12-16T19:13:09.253436Z 1 [Note] [MY-012533] [InnoDB] 50%
+2026-12-16T19:13:09.297279346Z 2026-12-16T19:13:09.297045Z 1 [Note] [MY-012533] [InnoDB] 60%
+2026-12-16T19:13:09.352272913Z 2026-12-16T19:13:09.352055Z 1 [Note] [MY-012533] [InnoDB] 70%
+2026-12-16T19:13:09.385218048Z 2026-12-16T19:13:09.384787Z 1 [Note] [MY-012533] [InnoDB] 80%
+2026-12-16T19:13:09.458665084Z 2026-12-16T19:13:09.458444Z 1 [Note] [MY-012533] [InnoDB] 90%
+2026-12-16T19:13:09.469202751Z 2026-12-16T19:13:09.469031Z 1 [Note] [MY-012533] [InnoDB] 100%
+2026-12-16T19:13:09.972998753Z 2026-12-16T19:13:09.972720Z 1 [Note] [MY-012535] [InnoDB] Apply batch completed!
+2026-12-16T19:13:10.313664541Z 2026-12-16T19:13:10.313345Z 1 [Note] [MY-013252] [InnoDB] Using undo tablespace './undo_001'.
+2026-12-16T19:13:10.314209496Z 2026-12-16T19:13:10.313926Z 1 [Note] [MY-013252] [InnoDB] Using undo tablespace './undo_002'.
+2026-12-16T19:13:10.315036679Z 2026-12-16T19:13:10.314812Z 1 [Note] [MY-012910] [InnoDB] Opened 2 existing undo tablespaces.
+2026-12-16T19:13:10.315046881Z 2026-12-16T19:13:10.314898Z 1 [Note] [MY-011980] [InnoDB] GTID recovery trx_no: 89971
+2026-12-16T19:13:10.317087387Z 2026-12-16T19:13:10.316916Z 1 [Note] [MY-013776] [InnoDB] Parallel initialization of rseg complete
+2026-12-16T19:13:10.317095688Z 2026-12-16T19:13:10.316952Z 1 [Note] [MY-013777] [InnoDB] Time taken to initialize rseg using 4 thread: 2 ms.
+2026-12-16T19:13:10.317097488Z 2026-12-16T19:13:10.316965Z 1 [Note] [MY-014016] [InnoDB] Transaction ID: 89796 found for resurrecting inserts
+2026-12-16T19:13:10.317098688Z 2026-12-16T19:13:10.316971Z 1 [Note] [MY-014018] [InnoDB] Identified table ID: 1138 to acquire lock
+2026-12-16T19:13:10.317099888Z 2026-12-16T19:13:10.316975Z 1 [Note] [MY-014018] [InnoDB] Identified table ID: 1116 to acquire lock
+2026-12-16T19:13:10.317101088Z 2026-12-16T19:13:10.316977Z 1 [Note] [MY-014018] [InnoDB] Identified table ID: 1136 to acquire lock
+2026-12-16T19:13:10.317102289Z 2026-12-16T19:13:10.316984Z 1 [Note] [MY-014021] [InnoDB] Total records resurrected: 3 - Total pages read: 0 - Total tables acquired: 3
+2026-12-16T19:13:10.317103589Z 2026-12-16T19:13:10.316987Z 1 [Note] [MY-014022] [InnoDB] Resurrected 1 transactions doing inserts.
+2026-12-16T19:13:10.317104789Z 2026-12-16T19:13:10.316992Z 1 [Note] [MY-013029] [InnoDB] Transaction 89800 was in the XA prepared state.
+2026-12-16T19:13:10.317217300Z 2026-12-16T19:13:10.317072Z 1 [Note] [MY-013031] [InnoDB] Transaction 89800 was in the XA prepared state.
+2026-12-16T19:13:10.317224401Z 2026-12-16T19:13:10.317090Z 1 [Note] [MY-013029] [InnoDB] Transaction 89804 was in the XA prepared state.
+2026-12-16T19:13:10.346441859Z 2026-12-16T19:13:10.346403Z 1 [Note] [MY-013031] [InnoDB] Transaction 89719 was in the XA prepared state.
+2026-12-16T19:13:10.346555170Z 2026-12-16T19:13:10.346485Z 1 [Note] [MY-014018] [InnoDB] Identified table ID: 1140 to acquire lock
+2026-12-16T19:13:10.346557771Z 2026-12-16T19:13:10.346494Z 1 [Note] [MY-014023] [InnoDB] Resurrected 1 transactions doing updates.
+2026-12-16T19:13:10.346559071Z 2026-12-16T19:13:10.346511Z 1 [Note] [MY-013023] [InnoDB] 82 transaction(s) which must be rolled back or cleaned up in total 131 row operations to undo
+2026-12-16T19:13:10.346560371Z 2026-12-16T19:13:10.346514Z 1 [Note] [MY-013024] [InnoDB] Trx id counter is 90369
+2026-12-16T19:13:10.348894407Z 2026-12-16T19:13:10.348747Z 1 [Note] [MY-012255] [InnoDB] Removed temporary tablespace data file: "ibtmp1"
+2026-12-16T19:13:10.348903408Z 2026-12-16T19:13:10.348782Z 1 [Note] [MY-012923] [InnoDB] Creating shared tablespace for temporary tables
+2026-12-16T19:13:10.351218442Z 2026-12-16T19:13:10.351099Z 1 [Note] [MY-012265] [InnoDB] Setting file './ibtmp1' size to 12 MB. Physically writing the file full; Please wait ...
+2026-12-16T19:13:10.356455373Z 2026-12-16T19:13:10.356271Z 1 [Note] [MY-012266] [InnoDB] File './ibtmp1' size is now 12 MB.
+2026-12-16T19:13:10.356469474Z 2026-12-16T19:13:10.356380Z 1 [Note] [MY-013627] [InnoDB] Scanning temp tablespace dir:'./#innodb_temp/'
+2026-12-16T19:13:10.438427871Z 2026-12-16T19:13:10.438233Z 1 [Note] [MY-013018] [InnoDB] Created 128 and tracked 128 new rollback segment(s) in the temporary tablespace. 128 are now active.
+2026-12-16T19:13:10.439149144Z 2026-12-16T19:13:10.438989Z 1 [Note] [MY-012976] [InnoDB] 8.4.13 started; log sequence number 655396184
+2026-12-16T19:13:10.439603090Z 2026-12-16T19:13:10.439341Z 1 [System] [MY-013577] [InnoDB] InnoDB initialization has ended.
+2026-12-16T19:13:10.448177658Z 2026-12-16T19:13:10.447803Z 1 [Note] [MY-011089] [Server] Data dictionary restarting version '80300'.
+2026-12-16T19:13:10.519543983Z 2026-12-16T19:13:10.519337Z 1 [Note] [MY-012357] [InnoDB] Reading DD tablespace files
+2026-12-16T19:13:10.521635995Z 2026-12-16T19:13:10.521324Z 1 [Note] [MY-012356] [InnoDB] Scanned 43 tablespaces. Validated 43.
+2026-12-16T19:13:10.525444480Z 2026-12-16T19:13:10.525265Z 1 [Note] [MY-014019] [InnoDB] Acquired lock on table ID: 1116, name: ecommerce_lab/order_items
+2026-12-16T19:13:10.525460882Z 2026-12-16T19:13:10.525308Z 1 [Note] [MY-014019] [InnoDB] Acquired lock on table ID: 1120, name: ecommerce_lab/payments
+2026-12-16T19:13:10.526795517Z 2026-12-16T19:13:10.526671Z 1 [Note] [MY-014019] [InnoDB] Acquired lock on table ID: 1135, name: ecommerce_lab/discount_coupons
+2026-12-16T19:13:10.539077560Z 2026-12-16T19:13:10.538930Z 1 [Note] [MY-010006] [Server] Using data dictionary with version '80300'.
+2026-12-16T19:13:10.545447105Z 2026-12-16T19:13:10.545280Z 0 [Note] [MY-011332] [Server] Plugin mysqlx reported: 'IPv6 is available'
+2026-12-16T19:13:10.547850849Z 2026-12-16T19:13:10.547718Z 0 [Note] [MY-011323] [Server] Plugin mysqlx reported: 'X Plugin ready for connections. bind-address: '::' port: 33060'
+2026-12-16T19:13:10.547857149Z 2026-12-16T19:13:10.547753Z 0 [Note] [MY-011323] [Server] Plugin mysqlx reported: 'X Plugin ready for connections. socket: '/var/run/mysqld/mysqlx.sock''
+2026-12-16T19:13:10.563575341Z 2026-12-16T19:13:10.563380Z 0 [Note] [MY-010902] [Server] Thread priority attribute setting in Resource Group SQL shall be ignored due to unsupported platform or insufficient privilege.
+2026-12-16T19:13:10.566771264Z 2026-12-16T19:13:10.566599Z 0 [Note] [MY-010855] [Server] Recovering after a crash using binlog
+2026-12-16T19:13:10.821060707Z 2026-12-16T19:13:10.820793Z 0 [System] [MY-010229] [Server] Starting XA crash recovery...
+2026-12-16T19:13:10.827400349Z 2026-12-16T19:13:10.827100Z 0 [Note] [MY-013911] [Server] Crash recovery finished in binlog engine. No attempts to commit, rollback or prepare any transactions.
+2026-12-16T19:13:10.827440753Z 2026-12-16T19:13:10.827156Z 0 [Note] [MY-013032] [InnoDB] Starting recovery for XA transactions...
+2026-12-16T19:13:10.827442653Z 2026-12-16T19:13:10.827164Z 0 [Note] [MY-013033] [InnoDB] Transaction 89935 in prepared state after recovery
+2026-12-16T19:13:10.827444254Z 2026-12-16T19:13:10.827166Z 0 [Note] [MY-013034] [InnoDB] Transaction contains changes to 6 rows
+2026-12-16T19:13:10.827445454Z 2026-12-16T19:13:10.827171Z 0 [Note] [MY-013033] [InnoDB] Transaction 89920 in prepared state after recovery
+2026-12-16T19:13:10.827446754Z 2026-12-16T19:13:10.827174Z 0 [Note] [MY-013034] [InnoDB] Transaction contains changes to 6 rows
+2026-12-16T19:13:10.827447954Z 2026-12-16T19:13:10.827178Z 0 [Note] [MY-013033] [InnoDB] Transaction 89919 in prepared state after recovery
+2026-12-16T19:13:10.827457755Z 2026-12-16T19:13:10.827181Z 0 [Note] [MY-013034] [InnoDB] Transaction contains changes to 6 rows
+2026-12-16T19:13:10.827460355Z 2026-12-16T19:13:10.827187Z 0 [Note] [MY-013034] [InnoDB] Transaction contains changes to 6 rows
+2026-12-16T19:13:10.827462855Z 2026-12-16T19:13:10.827193Z 0 [Note] [MY-013034] [InnoDB] Transaction contains changes to 6 rows
+2026-12-16T19:13:10.827465256Z 2026-12-16T19:13:10.827200Z 0 [Note] [MY-013034] [InnoDB] Transaction contains changes to 6 rows
+2026-12-16T19:13:10.827467656Z 2026-12-16T19:13:10.827207Z 0 [Note] [MY-013034] [InnoDB] Transaction contains changes to 6 rows
+2026-12-16T19:13:10.827470056Z 2026-12-16T19:13:10.827214Z 0 [Note] [MY-013034] [InnoDB] Transaction contains changes to 6 rows
+2026-12-16T19:13:10.827473157Z 2026-12-16T19:13:10.827220Z 0 [Note] [MY-013034] [InnoDB] Transaction contains changes to 6 rows
+2026-12-16T19:13:10.827475657Z 2026-12-16T19:13:10.827226Z 0 [Note] [MY-013034] [InnoDB] Transaction contains changes to 6 rows
+2026-12-16T19:13:10.827478157Z 2026-12-16T19:13:10.827232Z 0 [Note] [MY-013034] [InnoDB] Transaction contains changes to 6 rows
+2026-12-16T19:13:10.827480557Z 2026-12-16T19:13:10.827271Z 0 [Note] [MY-013034] [InnoDB] Transaction contains changes to 6 rows
+2026-12-16T19:13:10.827483058Z 2026-12-16T19:13:10.827281Z 0 [Note] [MY-013034] [InnoDB] Transaction contains changes to 6 rows
+2026-12-16T19:13:10.827485458Z 2026-12-16T19:13:10.827293Z 0 [Note] [MY-013034] [InnoDB] Transaction contains changes to 6 rows
+2026-12-16T19:13:10.827489658Z 2026-12-16T19:13:10.827300Z 0 [Note] [MY-013034] [InnoDB] Transaction contains changes to 6 rows
+2026-12-16T19:13:10.827491958Z 2026-12-16T19:13:10.827306Z 0 [Note] [MY-013034] [InnoDB] Transaction contains changes to 6 rows
+2026-12-16T19:13:10.827494759Z 2026-12-16T19:13:10.827356Z 0 [Note] [MY-013034] [InnoDB] Transaction contains changes to 6 rows
+2026-12-16T19:13:10.827497259Z 2026-12-16T19:13:10.827368Z 0 [Note] [MY-013034] [InnoDB] Transaction contains changes to 6 rows
+2026-12-16T19:13:10.827499959Z 2026-12-16T19:13:10.827376Z 0 [Note] [MY-013034] [InnoDB] Transaction contains changes to 6 rows
+2026-12-16T19:13:10.827502459Z 2026-12-16T19:13:10.827401Z 0 [Note] [MY-013034] [InnoDB] Transaction contains changes to 6 rows
+2026-12-16T19:13:10.827504960Z 2026-12-16T19:13:10.827430Z 0 [Note] [MY-013034] [InnoDB] Transaction contains changes to 6 rows
+2026-12-16T19:13:10.827507360Z 2026-12-16T19:13:10.827458Z 0 [Note] [MY-013034] [InnoDB] Transaction contains changes to 6 rows
+2026-12-16T19:13:10.827509860Z 2026-12-16T19:13:10.827475Z 0 [Note] [MY-013034] [InnoDB] Transaction contains changes to 6 rows
+2026-12-16T19:13:10.827512260Z 2026-12-16T19:13:10.827483Z 0 [Note] [MY-013034] [InnoDB] Transaction contains changes to 6 rows
+2026-12-16T19:13:10.827514661Z 2026-12-16T19:13:10.827490Z 0 [Note] [MY-013034] [InnoDB] Transaction contains changes to 6 rows
+2026-12-16T19:13:10.827684878Z 2026-12-16T19:13:10.827517Z 0 [Note] [MY-013034] [InnoDB] Transaction contains changes to 6 rows
+2026-12-16T19:13:10.827699979Z 2026-12-16T19:13:10.827530Z 0 [Note] [MY-013034] [InnoDB] Transaction contains changes to 6 rows
+2026-12-16T19:13:10.827718081Z 2026-12-16T19:13:10.827538Z 0 [Note] [MY-013034] [InnoDB] Transaction contains changes to 6 rows
+2026-12-16T19:13:10.827721782Z 2026-12-16T19:13:10.827544Z 0 [Note] [MY-013034] [InnoDB] Transaction contains changes to 6 rows
+2026-12-16T19:13:10.827725482Z 2026-12-16T19:13:10.827555Z 0 [Note] [MY-013034] [InnoDB] Transaction contains changes to 6 rows
+2026-12-16T19:13:10.827729282Z 2026-12-16T19:13:10.827621Z 0 [Note] [MY-013034] [InnoDB] Transaction contains changes to 6 rows
+2026-12-16T19:13:10.827885698Z 2026-12-16T19:13:10.827693Z 0 [Note] [MY-013034] [InnoDB] Transaction contains changes to 6 rows
+2026-12-16T19:13:10.827888199Z 2026-12-16T19:13:10.827721Z 0 [Note] [MY-013034] [InnoDB] Transaction contains changes to 6 rows
+2026-12-16T19:13:10.827910801Z 2026-12-16T19:13:10.827728Z 0 [Note] [MY-013034] [InnoDB] Transaction contains changes to 6 rows
+2026-12-16T19:13:10.827913301Z 2026-12-16T19:13:10.827734Z 0 [Note] [MY-013034] [InnoDB] Transaction contains changes to 6 rows
+2026-12-16T19:13:10.827915601Z 2026-12-16T19:13:10.827740Z 0 [Note] [MY-013034] [InnoDB] Transaction contains changes to 6 rows
+2026-12-16T19:13:10.827918002Z 2026-12-16T19:13:10.827747Z 0 [Note] [MY-013034] [InnoDB] Transaction contains changes to 6 rows
+2026-12-16T19:13:10.827920402Z 2026-12-16T19:13:10.827753Z 0 [Note] [MY-013034] [InnoDB] Transaction contains changes to 6 rows
+2026-12-16T19:13:10.827927102Z 2026-12-16T19:13:10.827759Z 0 [Note] [MY-013034] [InnoDB] Transaction contains changes to 6 rows
+2026-12-16T19:13:10.827928303Z 2026-12-16T19:13:10.827762Z 0 [Note] [MY-013035] [InnoDB] 39 transactions in prepared state after recovery
+2026-12-16T19:13:10.827929503Z 2026-12-16T19:13:10.827765Z 0 [Note] [MY-010224] [Server] Found 39 prepared transaction(s) in InnoDB
+2026-12-16T19:13:10.902210323Z 2026-12-16T19:13:10.901980Z 0 [Note] [MY-013911] [Server] Crash recovery finished in InnoDB engine. Successfully committed 18, rolled back 21 internal transaction(s). 
+2026-12-16T19:13:10.902224324Z 2026-12-16T19:13:10.902015Z 0 [System] [MY-010232] [Server] XA crash recovery finished.
+2026-12-16T19:13:10.904584163Z 2026-12-16T19:13:10.904359Z 0 [Note] [MY-012487] [InnoDB] DDL log recovery : begin
+2026-12-16T19:13:10.904925998Z 2026-12-16T19:13:10.904757Z 0 [Note] [MY-012488] [InnoDB] DDL log recovery : end
+2026-12-16T19:13:10.907054913Z 2026-12-16T19:13:10.906975Z 0 [Note] [MY-014019] [InnoDB] Acquired lock on table ID: 1140, name: ecommerce_lab/product_inventories
+2026-12-16T19:13:10.907236131Z 2026-12-16T19:13:10.907002Z 0 [Note] [MY-013014] [InnoDB] Starting in background the rollback of uncommitted transactions
+2026-12-16T19:13:10.907242532Z 2026-12-16T19:13:10.907088Z 0 [Note] [MY-013011] [InnoDB] Rolling back trx with id 89968, 2 rows to undo
+2026-12-16T19:13:10.907674176Z 2026-12-16T19:13:10.907384Z 0 [Note] [MY-011946] [InnoDB] Loading buffer pool(s) from /var/lib/mysql/ib_buffer_pool
+2026-12-16T19:13:10.908865296Z 2026-12-16T19:13:10.908687Z 0 [Note] [MY-013012] [InnoDB] Rollback of trx with id 89968 completed
+2026-12-16T19:13:10.908876197Z 2026-12-16T19:13:10.908744Z 0 [Note] [MY-013011] [InnoDB] Rolling back trx with id 89967, 4 rows to undo
+2026-12-16T19:13:10.911101923Z 2026-12-16T19:13:10.910910Z 0 [Note] [MY-012922] [InnoDB] Waiting for purge to start
+2026-12-16T19:13:10.912844699Z 2026-12-16T19:13:10.912717Z 0 [Note] [MY-013012] [InnoDB] Rollback of trx with id 89967 completed
+2026-12-16T19:13:10.912853100Z 2026-12-16T19:13:10.912794Z 0 [Note] [MY-013011] [InnoDB] Rolling back trx with id 89965, 3 rows to undo
+2026-12-16T19:13:10.916100029Z 2026-12-16T19:13:10.915841Z 0 [Note] [MY-013012] [InnoDB] Rollback of trx with id 89965 completed
+2026-12-16T19:13:10.978132609Z 2026-12-16T19:13:10.977989Z 0 [Note] [MY-010913] [Server] You have not provided a mandatory server-id. Servers in a replication topology must have unique server-ids. Please refer to the proper server start-up parameters documentation.
+2026-12-16T19:13:10.997498469Z 2026-12-16T19:13:10.997375Z 0 [Note] [MY-013011] [InnoDB] Rolling back trx with id 89712, 3 rows to undo
+2026-12-16T19:13:11.000673291Z 2026-12-16T19:13:11.000514Z 0 [Note] [MY-013012] [InnoDB] Rollback of trx with id 89712 completed
+2026-12-16T19:13:11.000681491Z 2026-12-16T19:13:11.000546Z 0 [Note] [MY-013015] [InnoDB] Rollback of non-prepared transactions completed
+2026-12-16T19:13:11.218266119Z 2026-12-16T19:13:11.218017Z 0 [Note] [MY-010182] [Server] Found ca.pem, server-cert.pem and server-key.pem in data directory. Trying to enable SSL support using them.
+2026-12-16T19:13:11.219788373Z 2026-12-16T19:13:11.219613Z 0 [Note] [MY-010304] [Server] Skipping generation of SSL certificates as certificate files are present in data directory.
+2026-12-16T19:13:11.221417038Z 2026-12-16T19:13:11.221237Z 0 [Warning] [MY-010068] [Server] CA certificate ca.pem is self signed.
+2026-12-16T19:13:11.221425739Z 2026-12-16T19:13:11.221274Z 0 [System] [MY-013602] [Server] Channel mysql_main configured to support TLS. Encrypted connections are now supported for this channel.
+2026-12-16T19:13:11.221659462Z 2026-12-16T19:13:11.221539Z 0 [Note] [MY-010308] [Server] Skipping generation of RSA key pair through --sha256_password_auto_generate_rsa_keys as key files are present in data directory.
+2026-12-16T19:13:11.222015398Z 2026-12-16T19:13:11.221819Z 0 [Note] [MY-010308] [Server] Skipping generation of RSA key pair through --caching_sha2_password_auto_generate_rsa_keys as key files are present in data directory.
+2026-12-16T19:13:11.222561854Z 2026-12-16T19:13:11.222362Z 0 [Note] [MY-010252] [Server] Server hostname (bind-address): '*'; port: 3306
+2026-12-16T19:13:11.222569254Z 2026-12-16T19:13:11.222414Z 0 [Note] [MY-010253] [Server] IPv6 is available.
+2026-12-16T19:13:11.222571955Z 2026-12-16T19:13:11.222421Z 0 [Note] [MY-010264] [Server]   - '::' resolves to '::';
+2026-12-16T19:13:11.222632061Z 2026-12-16T19:13:11.222427Z 0 [Note] [MY-010251] [Server] Server socket created on IP: '::'.
+2026-12-16T19:13:11.225508952Z 2026-12-16T19:13:11.225283Z 0 [Warning] [MY-011810] [Server] Insecure configuration for --pid-file: Location '/var/run/mysqld' in the path is accessible to all OS users. Consider choosing a different directory.
+2026-12-16T19:13:11.249770808Z 2026-12-16T19:13:11.249563Z 0 [Note] [MY-011025] [Repl] Failed to start replica threads for channel ''.
+2026-12-16T19:13:11.252121146Z 2026-12-16T19:13:11.251851Z 5 [Note] [MY-010051] [Server] Event Scheduler: scheduler thread started with id 5
+2026-12-16T19:13:11.252146249Z 2026-12-16T19:13:11.251983Z 0 [Note] [MY-011240] [Server] Plugin mysqlx reported: 'Using SSL configuration from MySQL Server'
+2026-12-16T19:13:11.253276163Z 2026-12-16T19:13:11.253037Z 0 [Note] [MY-011243] [Server] Plugin mysqlx reported: 'Using OpenSSL for TLS connections'
+2026-12-16T19:13:11.253562892Z 2026-12-16T19:13:11.253225Z 0 [System] [MY-011323] [Server] X Plugin ready for connections. Bind-address: '::' port: 33060, socket: /var/run/mysqld/mysqlx.sock
+2026-12-16T19:13:11.253864923Z 2026-12-16T19:13:11.253550Z 0 [System] [MY-010931] [Server] /usr/sbin/mysqld: ready for connections. Version: '8.4.13'  socket: '/var/run/mysqld/mysqld.sock'  port: 3306  MySQL Community Server - GPL.
