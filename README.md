@@ -1,10 +1,7 @@
 # Database Transaction Correctness Lab
 
 **Evaluating Database Transaction Correctness Under Concurrency and Failure Conditions**
-Bài tập lớn học phần Hệ quản trị cơ sở dữ liệu (INT3202 1), Trường Đại học Công nghệ – ĐHQGHN.
-
-- **Nhóm:** 19
-- **Giảng viên hướng dẫn:** TS. Nguyễn Thị Cẩm Vân
+Nhóm 19 - Bài tập lớn học phần Hệ quản trị cơ sở dữ liệu - INT3202_1, UET-VNU.
 
 | Họ và tên | Mã sinh viên |
 |---|---|
@@ -81,11 +78,8 @@ Script viết lại để khắc phục hạn chế của phase3. PostgreSQL và
 | `bench/logparse.py` | Đọc log DB để lấy thời gian pha redo và rollback |
 | `bench/stats.py` | Đo CPU, RAM, I/O của container và client theo từng pha |
 | `bench/matrix.py` | Chạy ma trận cấu hình từ YAML, trộn thứ tự với seed cố định, tiếp tục được khi gián đoạn |
-| `bench/summary.py`, `bench/report.py` | Gộp các run thành `summary.csv`, sinh bảng và biểu đồ |
-| `configs/matrix_*.yaml` | `smoke` (~16 run), `full` (226 run, ~7 giờ), `os` (crash tầng hệ điều hành) |
+| `bench/summary.py`, `bench/report.py` | Gộp các run thành `summary.csv` |
 | `sql/*/bench_setup.sql` | Dữ liệu cho benchmark: restock, 9 999 coupon, bảng `bench_stock` 1 triệu dòng |
-| `tests/` | 46 test (unit và integration với Docker) |
-| `report/` | Script vẽ hình cho báo cáo và slide |
 
 Các profile độ bền được so sánh (`bench/config.py`):
 
